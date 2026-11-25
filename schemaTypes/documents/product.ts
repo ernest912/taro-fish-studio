@@ -58,6 +58,14 @@ export const product = defineType({
         'Tick this for rolls the kitchen can also make as a handroll. Customers then see a "Change to handroll" option when they customize it in their cart. Leave it off for anything that cannot be rolled by hand — the option simply will not appear.',
     }),
     defineField({
+      name: 'noticeDays',
+      title: "Days' notice",
+      type: 'number',
+      description:
+        'How many days ahead this has to be ordered. Leave empty for the usual next-day pickup. 2 means an order placed Monday can be picked up Wednesday at the earliest — once it is in the cart, earlier pickup days cannot be chosen.',
+      validation: (r) => r.integer().min(1).max(6),
+    }),
+    defineField({
       name: 'sortOrder',
       title: 'Sort order',
       type: 'number',

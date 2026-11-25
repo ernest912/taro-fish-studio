@@ -421,6 +421,13 @@
         },
         "optional": true
       },
+      "noticeDays": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "number"
+        },
+        "optional": true
+      },
       "sortOrder": {
         "type": "objectAttribute",
         "value": {
@@ -596,6 +603,13 @@
               "value": "none"
             }
           ]
+        },
+        "optional": true
+      },
+      "callToOrder": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "boolean"
         },
         "optional": true
       },

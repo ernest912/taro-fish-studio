@@ -48,6 +48,14 @@ export const productCategory = defineType({
       initialValue: 'side',
     }),
     defineField({
+      name: 'callToOrder',
+      title: 'Call to order',
+      type: 'boolean',
+      description:
+        'Tick for a section that cannot be ordered online, such as seasonal fish whose supply changes. Its items still show with their prices, but without an add button: customers are asked to call the store to check and order.',
+      initialValue: false,
+    }),
+    defineField({
       name: 'sortOrder',
       title: 'Sort order',
       type: 'number',
