@@ -1,6 +1,6 @@
 import {defineField, defineType} from 'sanity'
 
-/** One fish on the Menu page's "Our fish" grid. */
+/** One fish on the Menu page's "Our fish" list. */
 export const fish = defineType({
   name: 'fish',
   title: 'Menu - Fish',
@@ -57,17 +57,15 @@ export const fish = defineType({
     defineField({
       name: 'image',
       type: 'image',
-      description: 'Optional. Without one the tile shows a plain block.',
+      description: 'Optional. Shown when someone opens this fish on the menu page.',
       options: {hotspot: true},
     }),
 
-    // Captured for a future detail view — entered now so the shop isn't asked
-    // to revisit 22 documents later.
     defineField({
       name: 'origin',
       title: 'From where',
       type: 'string',
-      description: 'e.g. Norway. Not shown on the site yet.',
+      description: 'e.g. Norway. Shown when someone opens this fish on the menu page.',
     }),
     defineField({
       name: 'price',
@@ -77,10 +75,10 @@ export const fish = defineType({
     }),
     defineField({
       name: 'description',
-      title: 'Tasting note',
+      title: 'Description',
       type: 'text',
       rows: 3,
-      description: 'Not shown on the site yet.',
+      description: 'A few words about the fish. Shown when someone opens it on the menu page.',
     }),
   ],
   orderings: [
