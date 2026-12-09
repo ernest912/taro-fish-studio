@@ -1,6 +1,8 @@
 import type {SchemaTypeDefinition} from 'sanity'
 import {closure} from './documents/closure'
 import {fish} from './documents/fish'
+import {holidayItem} from './documents/holiday-item'
+import {holidayOrdering} from './documents/holiday-ordering'
 import {homeCategory} from './documents/home-category'
 import {instagramPost} from './documents/instagram-post'
 import {job} from './documents/job'
@@ -32,4 +34,6 @@ export const schemaTypes: SchemaTypeDefinition[] = [
   product,
   job,
   closure,
+  holidayOrdering,
+  holidayItem,
 ]
