@@ -3,12 +3,14 @@ import {closure} from './documents/closure'
 import {fish} from './documents/fish'
 import {holidayItem} from './documents/holiday-item'
 import {holidayOrdering} from './documents/holiday-ordering'
+import {hoursCalendar} from './documents/hours-calendar'
 import {homeCategory} from './documents/home-category'
 import {instagramPost} from './documents/instagram-post'
 import {job} from './documents/job'
 import {newsItem} from './documents/news-item'
 import {ourFishPhoto} from './documents/our-fish-photo'
 import {product} from './documents/product'
+import {specialHours} from './documents/special-hours'
 import {productCategory} from './documents/product-category'
 
 /**
@@ -34,6 +36,8 @@ export const schemaTypes: SchemaTypeDefinition[] = [
   product,
   job,
   closure,
+  specialHours,
+  hoursCalendar,
   holidayOrdering,
   holidayItem,
 ]

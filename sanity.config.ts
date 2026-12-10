@@ -7,7 +7,10 @@ import {schemaTypes} from './schemaTypes'
  * Settings types: one document each, opened straight from the list rather
  * than as a list of their own. The fixed id is what the website reads.
  */
-const SINGLETONS = [{type: 'holidayOrdering', id: 'holidayOrdering', title: 'Holiday Order - Settings'}]
+const SINGLETONS = [
+  {type: 'holidayOrdering', id: 'holidayOrdering', title: 'Holiday Order - Settings'},
+  {type: 'hoursCalendar', id: 'hoursCalendar', title: 'Store Hours - Holiday Calendar'},
+]
 const SINGLETON_TYPES = new Set(SINGLETONS.map((s) => s.type))
 
 export default defineConfig({

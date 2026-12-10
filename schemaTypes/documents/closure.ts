@@ -4,12 +4,14 @@ import {defineField, defineType} from 'sanity'
  * A day, or run of days, a store is closed outside its usual hours.
  *
  * The online order page stops offering these days for pickup and tells the
- * customer why. Old entries can be left in place: a closure that has ended
- * no longer affects anything.
+ * customer why, and the holiday hours calendar shows them as closed. Old
+ * entries can be left in place: a closure that has ended no longer affects
+ * anything. Days a store opens on different hours are a separate type, see
+ * ./special-hours.
  */
 export const closure = defineType({
   name: 'closure',
-  title: 'Online Order - Closed Dates',
+  title: 'Store Hours - Closed Days',
   type: 'document',
   fields: [
     defineField({

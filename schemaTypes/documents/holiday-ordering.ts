@@ -51,11 +51,19 @@ export const holidayOrdering = defineType({
       validation: (r) => r.required().integer().min(1).max(14),
     }),
     defineField({
+      name: 'ordersClose',
+      title: 'Orders close',
+      type: 'date',
+      options: {dateFormat: 'ddd, MMM D, YYYY'},
+      description:
+        "No more holiday orders, for any of the dates, from midnight at the start of this day (Toronto time). Dec 23 means the last orders can come in on Dec 22 until 11:59 pm. Leave empty to go by the days' notice alone.",
+    }),
+    defineField({
       name: 'firstPickup',
       title: 'First pickup hour',
       type: 'number',
       initialValue: 12,
-      description: 'On the 24-hour clock: 12 is noon. Pickup times are every hour from this one.',
+      description: 'On the 24-hour clock: 12 is noon. Pickup times start here.',
       validation: (r) => r.required().integer().min(8).max(20),
     }),
     defineField({
@@ -75,6 +83,23 @@ export const holidayOrdering = defineType({
             if (typeof last !== 'number' || typeof first !== 'number') return true
             return last >= first ? true : 'The last pickup cannot be before the first.'
           }),
+    }),
+    defineField({
+      name: 'slotMinutes',
+      title: 'Pickup every',
+      type: 'number',
+      initialValue: 30,
+      options: {
+        list: [
+          {title: '30 minutes', value: 30},
+          {title: '60 minutes (on the hour)', value: 60},
+        ],
+        layout: 'radio',
+        direction: 'horizontal',
+      },
+      description:
+        'How far apart the pickup times are, from the first pickup hour to the last: 30 minutes gives 12:00, 12:30 … 5:00. The order sheet follows this by itself.',
+      validation: (r) => r.required(),
     }),
     defineField({
       name: 'intro',
