@@ -1,10 +1,10 @@
-import {defineField, defineType} from 'sanity'
+import {defineArrayMember, defineField, defineType} from 'sanity'
 
 /**
  * The holiday hours calendar: one document, opened from the Studio's list
- * (see sanity.config.ts). It only sets which days the calendar covers; the
- * hours in it come from each store's usual week and the entries under
- * "Store Hours - Closed Days" and "Store Hours - Special Hours".
+ * (see sanity.config.ts). It sets which days the calendar covers and any
+ * notes under it; the hours in it come from each store's usual week and the
+ * entries under "Store Hours - Closed Days" and "Store Hours - Special Hours".
  */
 export const hoursCalendar = defineType({
   name: 'hoursCalendar',
@@ -17,7 +17,7 @@ export const hoursCalendar = defineType({
       type: 'date',
       options: {dateFormat: 'ddd, MMM D, YYYY'},
       description:
-        'The calendar of opening hours on each store page and on the order pages starts here. Leave both days empty for no calendar.',
+        'The calendar of opening hours on the store pages, the menu page and the order pages starts here. Leave both days empty for no calendar.',
     }),
     defineField({
       name: 'lastDay',
@@ -33,6 +33,47 @@ export const hoursCalendar = defineType({
           if (last < first) return 'The last day cannot be before the first.'
           return true
         }),
+    }),
+    defineField({
+      name: 'notes',
+      title: 'Notes under the calendar',
+      type: 'array',
+      description:
+        'Anything the hours alone do not say, e.g. "Dine-in is closed from Dec 21 – Jan 6." Update or remove these each season. The Dec 24 / Dec 31 pre-order note and the "back to our regular hours" line are added by themselves.',
+      of: [
+        defineArrayMember({
+          type: 'object',
+          name: 'calendarNote',
+          title: 'Note',
+          fields: [
+            defineField({
+              name: 'text',
+              type: 'string',
+              validation: (r) => r.required().max(140),
+            }),
+            defineField({
+              name: 'stores',
+              title: 'Which stores',
+              type: 'array',
+              of: [{type: 'string'}],
+              options: {
+                list: [
+                  {title: 'North York', value: 'northyork'},
+                  {title: 'Woodbine', value: 'woodbine'},
+                  {title: 'Markham', value: 'markham'},
+                ],
+                layout: 'grid',
+              },
+              description: "The note shows only on these stores' calendars.",
+              validation: (r) => r.required().min(1),
+            }),
+          ],
+          preview: {
+            select: {title: 'text', stores: 'stores'},
+            prepare: ({title, stores}) => ({title, subtitle: (stores ?? []).join(', ')}),
+          },
+        }),
+      ],
     }),
   ],
   preview: {prepare: () => ({title: 'Holiday Calendar'})},
