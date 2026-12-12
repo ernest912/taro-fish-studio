@@ -92,6 +92,16 @@
         },
         "optional": true
       },
+      "pickupDays": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "array",
+          "of": {
+            "type": "string"
+          }
+        },
+        "optional": true
+      },
       "image": {
         "type": "objectAttribute",
         "value": {

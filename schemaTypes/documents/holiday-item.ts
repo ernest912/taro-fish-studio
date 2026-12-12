@@ -1,6 +1,16 @@
 import {defineField, defineType} from 'sanity'
 
 /**
+ * The days an item can be limited to. Month and day only, so the choice
+ * carries over to next season. If the holiday dates in the settings ever
+ * move to other days, add them here too.
+ */
+const PICKUP_DAYS = [
+  {title: 'Dec 24', value: '12-24'},
+  {title: 'Dec 31', value: '12-31'},
+]
+
+/**
  * One item on the holiday order page (/order/holiday).
  *
  * Separate from the regular order items on purpose: the holiday menu is a
@@ -40,6 +50,16 @@ export const holidayItem = defineType({
       validation: (r) => r.min(0),
     }),
     defineField({
+      name: 'pickupDays',
+      title: 'Only for pickup on',
+      type: 'array',
+      of: [{type: 'string'}],
+      options: {list: PICKUP_DAYS, layout: 'grid'},
+      description:
+        'Tick a day to offer this item on that day only, e.g. just Dec 31. Leave both empty to offer it on every holiday date.',
+      validation: (r) => r.unique(),
+    }),
+    defineField({
       name: 'image',
       title: 'Photo',
       type: 'image',
@@ -58,11 +78,19 @@ export const holidayItem = defineType({
     {name: 'listOrder', title: 'List order', by: [{field: 'sortOrder', direction: 'asc'}]},
   ],
   preview: {
-    select: {name: 'name', jp: 'jp', price: 'price', media: 'image'},
-    prepare: ({name, jp, price, media}) => ({
-      title: [name, jp].filter(Boolean).join(' · '),
-      subtitle: typeof price === 'number' ? `$${price.toFixed(2)}` : 'No price yet: hidden',
-      media,
-    }),
+    select: {name: 'name', jp: 'jp', price: 'price', days: 'pickupDays', media: 'image'},
+    prepare: ({name, jp, price, days, media}) => {
+      const only = PICKUP_DAYS.filter((d) => Array.isArray(days) && days.includes(d.value))
+      return {
+        title: [name, jp].filter(Boolean).join(' · '),
+        subtitle: [
+          typeof price === 'number' ? `$${price.toFixed(2)}` : 'No price yet: hidden',
+          only.length === 1 && `${only[0].title} only`,
+        ]
+          .filter(Boolean)
+          .join(' · '),
+        media,
+      }
+    },
   },
 })
